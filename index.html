@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>灯火归营 · Swipe Camp</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #0b191e;
+      color: #f4ecd6;
+      font-family: ui-rounded, system-ui;
+      display: grid;
+      place-items: center;
+      min-height: 100svh;
+    }
+    main {
+      width: min(96vw, 54svh, 490px);
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      border-radius: 22px;
+      box-shadow: 0 18px 75px #0007;
+    }
+    canvas {
+      width: 100%;
+      display: block;
+      touch-action: none;
+      background: #16363e;
+    }
+    header {
+      position: absolute;
+      inset: 4% 6% auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font: 600 15px system-ui;
+    }
+    #score {
+      font-variant-numeric: tabular-nums;
+    }
+    #panel {
+      position: absolute;
+      bottom: 5%;
+      width: 88%;
+      left: 6%;
+      text-align: center;
+      padding: 18px 10px 20px;
+      background: #092125f2;
+      border: 1px solid #ecc78366;
+      border-radius: 18px;
+    }
+    h1 {
+      font: 700 clamp(24px, 4.3svh, 38px) serif;
+      letter-spacing: 0.15em;
+      margin: 5px 0;
+    }
+    small {
+      color: #edc681;
+      font: 600 10px system-ui;
+      letter-spacing: 4px;
+    }
+    p {
+      font-size: clamp(12px, 1.7svh, 15px);
+      line-height: 1.7;
+      margin: 8px 0 14px;
+    }
+    button {
+      border: none;
+      border-radius: 50px;
+      padding: 11px 38px;
+      font: bold 15px system-ui;
+      background: #ffcf81;
+      color: #272215;
+      cursor: pointer;
+    }
+    #lang,
+    #pause {
+      background: #041f2999;
+      color: #fff;
+      font-size: 13px;
+      padding: 7px 12px;
+      border: 1px solid #ffffff45;
+    }
+    button:focus-visible {
+      outline: 3px solid white;
+    }
+    [hidden] {
+      display: none;
+    }
+    #lang {
+      position: absolute;
+      right: 6%;
+      top: 4%;
+    }
+    html[lang="en"] h1 {
+      letter-spacing: 0.02em;
+    }
+    #help {
+      white-space: pre-line;
+    }
+    #record {
+      font-size: 13px;
+      color: #edc681;
+      margin: 0 0 10px;
+    }
+    @media (max-height: 540px) {
+      main {
+        width: min(96vw, 320px);
+      }
+      body {
+        align-items: start;
+      }
+      #panel {
+        bottom: 2%;
+        padding: 10px;
+      }
+    }
+  </style>
+  <main>
+    <canvas
+      width="840"
+      height="1440"
+      aria-label="拖动或用方向键左右移动，收集灯笼，避开石块"
+    ></canvas>
+    <header>
+      <span id="score"></span><span id="time"></span
+      ><button hidden id="pause">暂停</button>
+    </header>
+    <button id="lang">EN</button>
+    <section id="panel" aria-live="polite">
+      <small>SWIPE CAMP</small>
+      <h1 id="title">灯火归营</h1>
+      <p id="help">
+        左右拖动或按方向键，提灯避石。<br />集齐六盏灯，金光护身。坚持 45
+        秒回营。
+      </p>
+      <div id="record" hidden></div>
+      <button id="go">出发</button>
+    </section>
+  </main>
+  <script src="core.js"></script>
+  <script src="scene.js"></script>
+</html>
